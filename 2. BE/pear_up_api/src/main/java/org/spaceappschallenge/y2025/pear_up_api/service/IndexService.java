@@ -12,8 +12,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
-import org.spaceappschallenge.y2025.pear_up_api.dto.ChartJsBarDto;
 import org.spaceappschallenge.y2025.pear_up_api.dto.CategoryDto.ActivityResDto;
+import org.spaceappschallenge.y2025.pear_up_api.dto.ChartJsBarDto;
 import org.spaceappschallenge.y2025.pear_up_api.dto.ChartJsBarDto.ChartJsBarDataDto;
 import org.spaceappschallenge.y2025.pear_up_api.dto.IndexDto.AnalyzeWeatherRiskForSelectedActivitiesReqDto;
 import org.spaceappschallenge.y2025.pear_up_api.dto.IndexDto.AnalyzeWeatherRiskForSelectedActivitiesResDto;
@@ -27,6 +27,7 @@ import org.spaceappschallenge.y2025.pear_up_api.util.EnumActivity;
 import org.spaceappschallenge.y2025.pear_up_api.util.EnumDateType;
 import org.spaceappschallenge.y2025.pear_up_api.util.PowerLarcNasaGovApiUtil.EnumParameter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -56,6 +57,9 @@ public class IndexService {
 					.maximumSize(1000) // Tối đa 100 phần tử trong cache
 					.expireAfterWrite(3, TimeUnit.MINUTES) // Hết hạn sau 3 phút
 					.build();
+
+	@Value("${app.restapi.api-url-power-larc-nasa-gov}")
+	private String appRestapiApiUrlPowerLarcNasaGov;
 
 	@Autowired
 	private CategoryService categoryService;
@@ -147,24 +151,30 @@ public class IndexService {
 	// ===============
 
 	private <T> T callApiPowerLarcNasaGov(TemporalDailyPointReqDto objInput, Class<T> responseType) {
-		URI uri = UriComponentsBuilder //
-				.fromUriString("https://power.larc.nasa.gov/api/temporal/daily/point") //
-				.queryParam("start", objInput.getStart()) // "20250901"
-				.queryParam("end", objInput.getEnd()) // "20250930"
-				.queryParam("latitude", objInput.getLatitude()) // "21.000420"
-				.queryParam("longitude", objInput.getLongitude()) // "105.889607"
-				.queryParam("community", "ag") //
-				.queryParam("parameters", this.getParameters()) //
-				.queryParam("format", "json") //
-				.queryParam("units", "metric") //
-				.queryParam("header", "true") //
-				.build() //
-				.encode() //
-				.toUri();
-		log.info("RestTemplate > Request: [{}]", uri.toString());
+		String uriString = null;
+		try {
+			URI uri = UriComponentsBuilder //
+					.fromUriString(String.format("%s/temporal/daily/point", this.appRestapiApiUrlPowerLarcNasaGov)) //
+					.queryParam("start", objInput.getStart()) // "20250901"
+					.queryParam("end", objInput.getEnd()) // "20250930"
+					.queryParam("latitude", objInput.getLatitude()) // "21.000420"
+					.queryParam("longitude", objInput.getLongitude()) // "105.889607"
+					.queryParam("community", "ag") //
+					.queryParam("parameters", this.getParameters()) //
+					.queryParam("format", "json") //
+					.queryParam("units", "metric") //
+					.queryParam("header", "true") //
+					.build() //
+					.encode() //
+					.toUri();
+			uriString = uri.toString();
+			log.info("RestTemplate > Request: [{}]", uriString);
 
-		RestTemplate restTemplate = new RestTemplate();
-		return restTemplate.getForObject(uri, responseType);
+			RestTemplate restTemplate = new RestTemplate();
+			return restTemplate.getForObject(uri, responseType);
+		} catch (Exception e) {
+			throw new RuntimeException(String.format("Call api [%s] error. %s", uriString, e.getMessage()), e);
+		}
 	}
 
 	private String getParameters() {
