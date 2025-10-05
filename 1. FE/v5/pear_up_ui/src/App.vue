@@ -39,6 +39,7 @@
       :location="location"
       :month="month"
       :day="day"
+      :api-results="analyzeResults"
       ref="resultsSection"
     />
   </div>
@@ -46,6 +47,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { apiService } from './config/api'
 import { ElLoading } from 'element-plus'
 import HeroSection from './components/HeroSection.vue'
 import WeatherTrendsSection from './components/WeatherTrendsSection.vue'
@@ -65,6 +67,7 @@ const showResultsSection = ref(false)
 const activitiesSection = ref(null)
 const resultsSection = ref(null)
 const backgroundImage = backgroundImageUrl
+const analyzeResults = ref(null)
 
 
 const scrollToActivities = () => {
@@ -91,8 +94,20 @@ const showResults = async (formData) => {
     day.value = formData.day
     showResultsSection.value = true
     
-    // Simulate loading time for better UX
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    // Call analyze API
+    const arrEnumActivity = Array.from(selectedActivities.value)
+    const { latitude, longitude, dateSelection } = formData
+    try {
+      analyzeResults.value = await apiService.getAnalyzeWeatherRiskForSelectedActivities(
+        arrEnumActivity.join(',').toUpperCase(),
+        latitude,
+        longitude,
+        dateSelection
+      )
+    } catch (e) {
+      console.error('Analyze API failed', e)
+      analyzeResults.value = null
+    }
     
     resultsSection.value?.$el.scrollIntoView({ behavior: 'smooth' })
   } catch (error) {

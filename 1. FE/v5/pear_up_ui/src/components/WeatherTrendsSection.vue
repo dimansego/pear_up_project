@@ -215,7 +215,6 @@ const fetchProvincesData = async () => {
         updateWeatherData(provincesData.value[0])
       }
       
-      console.log('Provinces data loaded:', cities.value)
     } else {
       throw new Error('Invalid API response format')
     }

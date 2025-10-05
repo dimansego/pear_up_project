@@ -22,7 +22,7 @@
           :style="{ animationDelay: index * 0.1 + 's' }"
           shadow="hover"
         >
-          <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-40 transition-opacity duration-300"></div>
           
           <div class="relative z-10">
             <div class="flex justify-between items-center mb-4">
@@ -32,7 +32,7 @@
                 risk.level === 'moderate' ? 'bg-yellow-900/50 text-yellow-300 border border-yellow-500/30' :
                 'bg-green-900/50 text-green-300 border border-green-500/30'
               ]">
-                {{ risk.level.toUpperCase() }}
+                {{ (risk.levelStr || risk.level).toString().toUpperCase() }}
               </span>
               <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-gray-700/80 to-gray-800/80 backdrop-blur-lg border-2 border-gray-500/50 transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-blue-500/20 group-hover:to-purple-500/20 group-hover:border-blue-400/60 group-hover:shadow-lg group-hover:shadow-blue-500/30">
                 <i :class="'fa-solid ' + risk.icon + ' text-xl text-blue-400 transition-all duration-300 group-hover:scale-110'"></i>
@@ -41,80 +41,42 @@
             
             <h3 class="text-lg font-semibold text-white mb-3 group-hover:text-blue-200 transition-colors duration-300">{{ risk.name }}</h3>
             
-            <div class="space-y-4">
-              <div class="flex justify-between items-center">
-                <p class="text-gray-300 text-sm">Probability:</p>
-                <span class="font-bold text-white text-lg">{{ risk.prob }}%</span>
-              </div>
+              <div class="space-y-4">
+             
               <el-progress 
                 :percentage="risk.prob" 
                 :color="risk.prob > 50 ? '#ef4444' : risk.prob > 35 ? '#f59e0b' : '#10b981'"
                 :stroke-width="8"
                 class="w-full"
               />
+              <div v-if="risk.param !== undefined && risk.param !== null" class="flex justify-between items-center">
+                <p class="text-gray-300 text-sm">Value:</p>
+                <span class="font-semibold text-gray-200">{{ risk.param }}<span v-if="risk.unit"> {{ risk.unit }}</span></span>
+              </div>
             </div>
           </div>
         </el-card>
       </div>
 
-      <!-- Historical Trends Section -->
+      <!-- Historical Trends Section (from apiResults.mapWeatherAi['5 year']) -->
       <div class="mb-16">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-white flex items-center justify-center gap-2 mb-4">
-            <i class="fa-solid fa-chart-line text-blue-400 text-3xl"></i> 
-            <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Weather Trends Overview
-            </span>
-          </h2>
-          <p class="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
-            Historical weather patterns and trend analysis for better planning
-          </p>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <el-card 
-            v-for="(trend, index) in trends" 
-            :key="trend.title"
-            class="relative bg-gradient-to-br from-gray-800/90 to-gray-900/90 backdrop-blur-xl border-2 border-gray-600/50 rounded-2xl p-6 shadow-lg transition-all duration-400 hover:-translate-y-3 hover:shadow-2xl hover:shadow-blue-500/30 hover:border-blue-400/60 overflow-hidden group"
-            :style="{ animationDelay: index * 0.1 + 's' }"
-            shadow="hover"
-          >
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
-            <div class="relative z-10">
-              <div class="flex justify-between items-center mb-4">
-                <h4 class="text-lg font-semibold text-white group-hover:text-blue-200 transition-colors duration-300">{{ trend.title }}</h4>
-                <el-tag 
-                  :type="trend.changeClass === 'increasing' ? 'danger' : trend.changeClass === 'decreasing' ? 'success' : 'info'"
-                  size="small"
-                  class="font-semibold"
-                >
-                  {{ trend.changeLabel }}
-                </el-tag>
-              </div>
-              
-              <div class="space-y-4">
-                <p class="text-sm text-gray-400 font-medium">{{ trend.period }}</p>
-                
-                <div class="flex justify-between items-center">
-                  <p class="text-gray-300 text-sm">Change:</p>
-                  <el-tag 
-                    :type="trend.changeClass === 'increasing' ? 'danger' : trend.changeClass === 'decreasing' ? 'success' : 'info'"
-                    size="small"
-                    class="font-bold"
-                  >
-                    {{ trend.percentage }}
-                  </el-tag>
-                </div>
-                
-                <div class="h-32 bg-gray-700/30 rounded-lg p-2">
-                  <canvas :ref="el => trendCharts[index] = el" :id="'trendChart' + index" class="w-full h-full"></canvas>
-                </div>
-                
-                <p class="text-xs text-gray-500 leading-relaxed">{{ trend.footer }}</p>
-              </div>
+        <div class="bg-gray-800/95 backdrop-blur-lg rounded-xl p-8 border border-white/10">
+          <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white flex items-center justify-center gap-2 mb-4">
+              <i class="fa-solid fa-chart-line text-blue-400 text-3xl"></i> 
+              <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+                Weather Trends Overview
+              </span>
+            </h2>
+            <p class="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
+              Historical weather patterns and trend analysis for better planning
+            </p>
+          </div>
+          <div class="bg-gray-700/30 rounded-2xl p-6 border border-white/10">
+            <div class="h-96 w-full">
+              <canvas ref="trendsChartCanvas" id="resultsWeatherTrendsChart" class="w-full h-full"></canvas>
             </div>
-          </el-card>
+          </div>
         </div>
       </div>
 
@@ -134,27 +96,30 @@
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <el-card 
-            v-for="(activity, index) in selectedActivitiesArray" 
-            :key="activity.id"
-            class="relative bg-gradient-to-br from-blue-500/10 to-purple-500/10 backdrop-blur-xl border-2 border-blue-400/30 rounded-2xl p-6 shadow-lg transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/30 hover:border-blue-400/60 overflow-hidden group"
+            v-for="(tip, index) in tipItems" 
+            :key="tip.activity"
+            class="relative bg-gradient-to-br from-gray-900/80 to-gray-800/80 backdrop-blur-xl border-2 border-gray-700/60 rounded-2xl p-6 shadow-lg transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/30 hover:border-gray-500/60 overflow-hidden group"
             :style="{ animationDelay: index * 0.1 + 's' }"
             shadow="hover"
           >
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-black/10 to-black/0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
             
             <div class="relative z-10">
               <div class="flex items-center gap-3 mb-4">
                 <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 backdrop-blur-lg border-2 border-blue-400/50 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-blue-500/30">
-                  <i :class="'fa-solid ' + activity.icon + ' text-xl text-blue-400 transition-all duration-300 group-hover:scale-110'"></i>
+                  <i :class="'fa-solid ' + tip.icon + ' text-xl text-blue-400 transition-all duration-300 group-hover:scale-110'"></i>
                 </div>
                 <h4 class="text-lg font-semibold text-blue-300 group-hover:text-blue-200 transition-colors duration-300">
-                  {{ activity.name }}
+                  {{ tip.displayName }}
                 </h4>
               </div>
               
-              <p class="text-gray-300 leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
-                {{ getTipForActivity(activity.id) }}
-              </p>
+              <div class="space-y-2">
+                
+                <p class="text-gray-200 leading-relaxed group-hover:text-gray-100 transition-colors duration-300 font-medium">
+                  {{ tip.note }}
+                </p>
+              </div>
             </div>
           </el-card>
         </div>
@@ -164,7 +129,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick, watch } from 'vue'
 
 const props = defineProps({
   selectedActivities: {
@@ -182,11 +147,51 @@ const props = defineProps({
   day: {
     type: Number,
     default: null
+  },
+  apiResults: {
+    type: [Array, Object, null],
+    default: null
   }
 })
 
 const riskFactors = ref([])
 const trendCharts = ref([])
+const trendsChartCanvas = ref(null)
+let trendsChart = null
+
+const activityIconMap = {
+  HIKING: 'fa-person-hiking',
+  CYCLING: 'fa-person-biking',
+  PHOTOGRAPHY: 'fa-camera',
+  CAMPING: 'fa-campground',
+  BEACH: 'fa-umbrella-beach',
+  RUNNING: 'fa-person-running',
+  FISHING: 'fa-fish',
+  GARDENING: 'fa-seedling',
+  SPORTS: 'fa-futbol',
+  PICNIC: 'fa-utensils',
+  CLIMBING: 'fa-mountain',
+  KAYAKING: 'fa-water'
+}
+
+const tipItems = computed(() => {
+  const list = props.apiResults && props.apiResults.lstPersonalizedTipsAdviceResDto
+  if (!Array.isArray(list)) return []
+  return list.map(item => {
+    const displayName = item.activity?.toString().toLowerCase()
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase()) || 'Activity'
+    const icon = activityIconMap[item.activity] || 'fa-lightbulb'
+    return {
+      activity: item.activity,
+      displayName,
+      icon,
+      note: item.note,
+      score: item.score
+    }
+  })
+})
+
 
 const activities = [
   { id: 'hiking', name: 'Hiking', icon: 'fa-person-hiking', affects: ['temperature', 'precipitation', 'wind', 'visibility'] },
@@ -339,6 +344,33 @@ const selectedActivityNames = computed(() => {
 const randomRange = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min
 
 const calculateRiskFactors = () => {
+  if (props.apiResults && props.apiResults.mapWeatherSelection) {
+    try {
+      const entries = Object.entries(props.apiResults.mapWeatherSelection)
+      if (entries.length > 0) {
+        riskFactors.value = entries.map(([label, info]) => {
+          const name = label
+          const levelRaw = (info?.level || '').toString().toUpperCase()
+          const param = info?.param
+          const levelToProb = { HIGH: 75, MID: 50, LOW: 25, 'N/A': 0 }
+          const prob = levelToProb[levelRaw] ?? 0
+          const key = label.toLowerCase()
+          let icon = 'fa-triangle-exclamation'
+          if (key.includes('temp')) icon = 'fa-temperature-full'
+          else if (key.includes('humidity')) icon = 'fa-droplet'
+          else if (key.includes('wind')) icon = 'fa-wind'
+          else if (key.includes('rain') || key.includes('precip')) icon = 'fa-cloud-showers-heavy'
+          const level = prob > 60 ? 'high' : prob > 35 ? 'moderate' : 'low'
+          // Naive unit hinting based on label
+          const unit = key.includes('temp') ? '°C' : key.includes('humidity') ? '%' : key.includes('wind') ? 'm/s' : ''
+          return { name, icon, level, levelStr: info?.level, prob, param, unit }
+        })
+        return
+      }
+    } catch (e) {
+      console.warn('Failed to map mapWeatherSelection:', e)
+    }
+  }
   const relevantFactors = new Set()
   props.selectedActivities.forEach(id => {
     const activity = activities.find(a => a.id === id)
@@ -401,6 +433,61 @@ const createTrendChart = (canvas, trend) => {
   })
 }
 
+// Colors for results trends chart
+const resultsTrendsColors = {
+  'Temperature': '#ef4444',
+  'Relative Humidity': '#3b82f6',
+  'Wind Speed': '#10b981',
+  'Probability of rain': '#8b5cf6'
+}
+
+const createResultsTrendsChart = (aiData) => {
+  if (!aiData || !aiData.labels || !aiData.datasets) return
+  if (trendsChart) {
+    trendsChart.destroy()
+    trendsChart = null
+  }
+  if (!trendsChartCanvas.value) return
+  const labels = aiData.labels.map(l => {
+    if (typeof l === 'string' && l.length === 8) {
+      // YYYYMMDD -> DD/MM/YYYY
+      return `${l.slice(6, 8)}/${l.slice(4, 6)}/${l.slice(0, 4)}`
+    }
+    return l
+  })
+  const datasets = aiData.datasets.map(ds => ({
+    label: ds.label,
+    data: (ds.data || []).map(v => v === null || v === undefined ? null : parseFloat(v)),
+    borderColor: resultsTrendsColors[ds.label] || '#5D5CDE',
+    backgroundColor: (resultsTrendsColors[ds.label] || '#5D5CDE') + '20',
+    tension: 0.3,
+    fill: false,
+    pointRadius: 3,
+    pointHoverRadius: 5,
+    spanGaps: false
+  }))
+  trendsChart = new window.Chart(trendsChartCanvas.value, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: { color: '#ffffff', font: { size: 12 } }
+        }
+      },
+      scales: {
+        x: { display: true, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#ffffff' } },
+        y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#ffffff' } }
+      },
+      interaction: { intersect: false, mode: 'index' }
+    }
+  })
+}
+
 onMounted(async () => {
   calculateRiskFactors()
   await nextTick()
@@ -414,7 +501,21 @@ onMounted(async () => {
       }
     })
   }, 100)
+  // Create results trends chart from apiResults (5 year)
+  const ai = props.apiResults && props.apiResults.mapWeatherAi && props.apiResults.mapWeatherAi['5 year']
+  if (ai) {
+    createResultsTrendsChart(ai)
+  }
 })
+
+// Recalculate when API results change
+watch(() => props.apiResults, () => {
+  calculateRiskFactors()
+  const ai = props.apiResults && props.apiResults.mapWeatherAi && props.apiResults.mapWeatherAi['5 year']
+  if (ai) {
+    createResultsTrendsChart(ai)
+  }
+}, { deep: true })
 </script>
 
 <style scoped>

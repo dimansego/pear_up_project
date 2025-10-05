@@ -130,7 +130,6 @@ const fetchWeatherConditions = async () => {
       throw new Error('Invalid API response format')
     }
     
-    console.log('Weather conditions loaded:', conditions.value)
   } catch (err) {
     console.error('Failed to fetch weather conditions:', err)
     error.value = err.message

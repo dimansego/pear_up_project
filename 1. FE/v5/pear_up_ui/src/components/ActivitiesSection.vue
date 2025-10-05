@@ -123,7 +123,6 @@ const fetchActivitiesData = async () => {
         affects: activity.affects || activity.weather_factors || ['temperature', 'precipitation']
       }))
       
-      console.log('Activities data loaded:', activities.value)
     } else {
       throw new Error('Invalid API response format')
     }

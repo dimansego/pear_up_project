@@ -123,6 +123,8 @@ const selectedDay = ref(null)
 const showDaySection = ref(false)
 const isFormComplete = ref(false)
 const loadingLocalInput = ref(false)
+const latitude = ref(null)
+const longitude = ref(null)
 
 let map = null
 let marker = null
@@ -167,8 +169,12 @@ const initMap = () => {
         )
         const data = await res.json()
         locationInput.value = data.display_name || `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`
+        latitude.value = e.latlng.lat
+        longitude.value = e.latlng.lng
       } catch {
         locationInput.value = `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`
+        latitude.value = e.latlng.lat
+        longitude.value = e.latlng.lng
       } finally {
     loadingLocalInput.value = false
   }
@@ -197,6 +203,8 @@ const handleLocationInput = (value) => {
           marker = window.L.marker([lat, lon]).addTo(map)
         }
         locationInput.value = data[0].display_name
+        latitude.value = lat
+        longitude.value = lon
         checkFormComplete()
       }
     } catch (err) {
@@ -231,11 +239,19 @@ const checkFormComplete = () => {
 
 const handleAnalyze = () => {
   if (isFormComplete.value) {
+    const monthIndex = months.indexOf(selectedMonth.value)
+    const monthStr = monthIndex >= 0 ? String(monthIndex + 1).padStart(2, '0') : ''
+    const dayStr = selectedDay.value ? String(selectedDay.value).padStart(2, '0') : ''
+    const yearStr = String(new Date().getFullYear())
+    const dateSelection = monthStr && dayStr ? `${dayStr}/${monthStr}/${yearStr}` : ''
     emit('analyze', {
       selectedActivities: props.selectedActivities,
       location: locationInput.value,
       month: selectedMonth.value,
-      day: selectedDay.value
+      day: selectedDay.value,
+      latitude: latitude.value,
+      longitude: longitude.value,
+      dateSelection
     })
   }
 }
