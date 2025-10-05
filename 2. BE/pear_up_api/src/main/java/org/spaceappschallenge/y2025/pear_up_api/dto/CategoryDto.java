@@ -1,6 +1,7 @@
 package org.spaceappschallenge.y2025.pear_up_api.dto;
 
 import java.io.Serializable;
+import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -49,6 +50,8 @@ public class CategoryDto {
 		private String icon;
 
 		private String[] affects;
+
+		private Map<String, String> recommend;
 
 	}
 
