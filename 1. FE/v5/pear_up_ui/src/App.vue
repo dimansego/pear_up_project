@@ -81,10 +81,10 @@ const handleActivitiesChanged = (activities) => {
 const showResults = async (formData) => {
   const loading = ElLoading.service({
     lock: true,
-    text: 'Analyzing weather conditions...',
+    text: '🤖 Analyzing with AI',
     background: 'rgba(0, 0, 0, 0.8)',
     spinner: 'el-icon-loading',
-    customClass: 'custom-loading'
+    customClass: 'custom-loading ai-thinking'
   })
   
   try {
@@ -146,5 +146,27 @@ onUnmounted(() => {
 .custom-loading .el-loading-spinner .el-icon-loading {
   font-size: 32px !important;
   color: #60a5fa !important;
+}
+
+/* AI themed loading enhancements */
+.ai-thinking .el-loading-text::after {
+  content: ' .';
+  animation: aiDots 1.2s infinite steps(4);
+}
+
+@keyframes aiDots {
+  0%, 20% { content: ' .'; }
+  40% { content: ' ..'; }
+  60% { content: ' ...'; }
+  80%, 100% { content: ' ....'; }
+}
+
+.ai-thinking .el-loading-spinner::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(96,165,250,0.25), transparent);
+  filter: blur(8px);
 }
 </style>

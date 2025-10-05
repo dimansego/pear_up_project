@@ -115,7 +115,6 @@ const fetchWeatherConditions = async () => {
     isLoading.value = true
     error.value = null
     
-    console.log('Fetching weather conditions from API...')
     const data = await apiService.getWeatherConditions()
     
     // Transform API response to match our component structure

@@ -52,8 +52,14 @@
           <!-- Chart Section - Full Width -->
           <div class="w-full">
             <div class="bg-gray-700/30 rounded-2xl p-6 border border-white/10">
-              <div class="h-96 w-full">
+              <div class="h-96 w-full relative">
                 <canvas ref="chartCanvas" id="weatherChart" class="w-full h-full"></canvas>
+                <div v-if="isUpdatingChart" class="absolute inset-0 bg-black/40 backdrop-blur-sm rounded-xl flex items-center justify-center z-10">
+                  <div class="text-center text-blue-200">
+                    <i class="fa-solid fa-robot fa-beat-fade text-2xl mb-2"></i>
+                    <p class="font-semibold">Updating chart...</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -141,6 +147,7 @@ let chart = null
 const selectedCity = ref('')
 const currentPeriod = ref('DAY_7')
 const isLoading = ref(true)
+const isUpdatingChart = ref(false)
 const error = ref(null)
 
 const cities = ref([])
@@ -307,6 +314,7 @@ const formatDate = (raw) => {
 
 const updateChartForPeriod = async (period) => {
   currentPeriod.value = period
+  isUpdatingChart.value = true
   
   // Get selected province data
   const selectedProvince = provincesData.value.find(p => p.code === selectedCity.value)
@@ -422,6 +430,8 @@ const updateChartForPeriod = async (period) => {
     })
     
     updateWeatherData(selectedProvince)
+  } finally {
+    isUpdatingChart.value = false
   }
 }
 
