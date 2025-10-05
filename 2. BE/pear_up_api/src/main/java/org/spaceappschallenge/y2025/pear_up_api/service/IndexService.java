@@ -118,8 +118,8 @@ public class IndexService {
 		mapWeatherSelection.put(EnumParameter.T2M.getLabel(), this.getParameterIndex0(objRes, EnumParameter.T2M));
 		mapWeatherSelection.put(EnumParameter.RH2M.getLabel(), this.getParameterIndex0(objRes, EnumParameter.RH2M));
 		mapWeatherSelection.put(EnumParameter.WS2M.getLabel(), this.getParameterIndex0(objRes, EnumParameter.WS2M));
-		mapWeatherSelection.put(EnumParameter.IMERG_PRECLIQUID_PROB.getLabel(),
-				this.getParameterIndex0(objRes, EnumParameter.IMERG_PRECLIQUID_PROB));
+		mapWeatherSelection.put(EnumParameter.PRECTOTCORR.getLabel(),
+				this.getParameterIndex0(objRes, EnumParameter.PRECTOTCORR));
 		objRet.setMapWeatherSelection(mapWeatherSelection);
 
 		// get DD/MM/YYYY (YYYY 5 year)
@@ -182,7 +182,7 @@ public class IndexService {
 				EnumParameter.T2M.name() //
 				, EnumParameter.RH2M.name() //
 				, EnumParameter.WS2M.name() //
-				, EnumParameter.IMERG_PRECLIQUID_PROB.name() //
+				, EnumParameter.PRECTOTCORR.name() //
 		));
 	}
 
@@ -213,7 +213,7 @@ public class IndexService {
 			datasets.add(this.getChartJsBarDataDto(objRes, EnumParameter.T2M, objRet, replaceYearOld, replaceYearNew));
 			datasets.add(this.getChartJsBarDataDto(objRes, EnumParameter.RH2M, objRet, replaceYearOld, replaceYearNew));
 			datasets.add(this.getChartJsBarDataDto(objRes, EnumParameter.WS2M, objRet, replaceYearOld, replaceYearNew));
-			datasets.add(this.getChartJsBarDataDto(objRes, EnumParameter.IMERG_PRECLIQUID_PROB, objRet, replaceYearOld,
+			datasets.add(this.getChartJsBarDataDto(objRes, EnumParameter.PRECTOTCORR, objRet, replaceYearOld,
 					replaceYearNew));
 			objRet.setDatasets(datasets);
 		}
@@ -316,7 +316,7 @@ public class IndexService {
 			}
 			break;
 
-		case IMERG_PRECLIQUID_PROB:
+		case PRECTOTCORR:
 			if (param < 30) {
 				level = "LOW";
 			} else if (param >= 30 && param < 80) {

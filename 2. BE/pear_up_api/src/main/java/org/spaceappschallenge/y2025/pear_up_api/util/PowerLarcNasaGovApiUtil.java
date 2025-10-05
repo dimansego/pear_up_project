@@ -15,7 +15,7 @@ public class PowerLarcNasaGovApiUtil {
 		T2M("Temperature", "Temperature at 2 Meters")// 1. Nhiệt độ ở độ cao 2 mét
 		, RH2M("Relative Humidity", "Relative Humidity at 2 Meters") // 3. Độ ẩm tương đối ở độ cao 2 mét
 		, WS2M("Wind Speed", "Wind Speed at 2 Meters") // 4. Tốc độ gió ở độ cao 2 mét
-		, IMERG_PRECLIQUID_PROB("Probability of rain", "Probability of Liquid Precipitation") // 275. Xác suất mưa lỏng
+		, PRECTOTCORR("Precipitation Corrected", "Precipitation Corrected") // 18. Lượng mưa đã hiệu chỉnh
 
 		;
 
