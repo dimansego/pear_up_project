@@ -125,7 +125,7 @@
           
               <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-400/30 p-4 rounded-xl text-center text-gray-200 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                 <i class="fa-solid fa-cloud text-purple-400 mb-2 block text-2xl"></i> 
-                <div class="text-sm font-medium text-gray-300">Probability Of Rain</div>
+                <div class="text-sm font-medium text-gray-300">Precipitation Corrected</div>
                 <span class="block text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mt-1">{{ weatherData.probalilytiOfRain }}</span>
               </div>
             </div>
@@ -245,7 +245,7 @@ const createChart = (data) => {
     'Temperature': '#ef4444', // red
     'Relative Humidity': '#3b82f6', // blue
     'Wind Speed': '#10b981', // green
-    'Probability of rain': '#8b5cf6' // purple
+    'Precipitation Corrected': '#8b5cf6' // purple
   }
   
   // Use global Chart.js from CDN
@@ -344,7 +344,7 @@ const updateChartForPeriod = async (period) => {
       const temperatureData = apiData.datasets.find(d => d.label === 'Temperature')?.data
       const humidityData = apiData.datasets.find(d => d.label === 'Relative Humidity')?.data
       const windSpeedData = apiData.datasets.find(d => d.label === 'Wind Speed')?.data
-      const rainData = apiData.datasets.find(d => d.label === 'Probability of rain')?.data
+      const rainData = apiData.datasets.find(d => d.label === 'Precipitation Corrected')?.data
       
       // Get first non-null value from each dataset
       const getFirstValue = (data) => {
@@ -354,10 +354,10 @@ const updateChartForPeriod = async (period) => {
       }
       
       weatherData.value = {
-        temperature: getFirstValue(temperatureData) + '°C',
-        humidity: getFirstValue(humidityData) + '%',
-        windSpeed: getFirstValue(windSpeedData) + ' km/h',
-        probalilytiOfRain: getFirstValue(rainData) + '%'
+        temperature: getFirstValue(temperatureData) + ' °C',
+        humidity: getFirstValue(humidityData) + ' %',
+        windSpeed: getFirstValue(windSpeedData) + ' m/s',
+        probalilytiOfRain: getFirstValue(rainData) + ' mm/day'
       }
       
       createChart({
@@ -384,7 +384,7 @@ const updateChartForPeriod = async (period) => {
           data: generateSeries(labels.length, 1, 10)
         },
         {
-          label: 'Probability of rain',
+          label: 'Precipitation Corrected',
           data: generateSeries(labels.length, 0, 50)
         }
       ]
@@ -419,7 +419,7 @@ const updateChartForPeriod = async (period) => {
         data: generateSeries(labels.length, 1, 10)
       },
       {
-        label: 'Probability of rain',
+        label: 'Precipitation Corrected',
         data: generateSeries(labels.length, 0, 50)
       }
     ]

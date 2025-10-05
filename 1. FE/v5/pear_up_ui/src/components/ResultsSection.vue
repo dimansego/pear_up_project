@@ -362,7 +362,7 @@ const calculateRiskFactors = () => {
           else if (key.includes('rain') || key.includes('precip')) icon = 'fa-cloud-showers-heavy'
           const level = prob > 60 ? 'high' : prob > 35 ? 'moderate' : 'low'
           // Naive unit hinting based on label
-          const unit = key.includes('temp') ? '°C' : key.includes('humidity') ? '%' : key.includes('wind') ? 'm/s' : ''
+          const unit = key.includes('temp') ? ' °C' : key.includes('humidity') ? ' %' : key.includes('wind') ? ' m/s' : ' mm/day'
           return { name, icon, level, levelStr: info?.level, prob, param, unit }
         })
         return
@@ -438,7 +438,7 @@ const resultsTrendsColors = {
   'Temperature': '#ef4444',
   'Relative Humidity': '#3b82f6',
   'Wind Speed': '#10b981',
-  'Probability of rain': '#8b5cf6'
+  'Precipitation Corrected': '#8b5cf6'
 }
 
 const createResultsTrendsChart = (aiData) => {
