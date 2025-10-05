@@ -1,0 +1,125 @@
+[
+	{
+		"code": "hiking",
+		"name": "Hiking",
+		"icon": "fa-person-hiking",
+		"affects": [
+			"temperature",
+			"precipitation",
+			"wind",
+			"visibility"
+		]
+	},
+	{
+		"code": "cycling",
+		"name": "Cycling",
+		"icon": "fa-person-biking",
+		"affects": [
+			"wind",
+			"precipitation",
+			"temperature"
+		]
+	},
+	{
+		"code": "photography",
+		"name": "Photography",
+		"icon": "fa-camera",
+		"affects": [
+			"visibility",
+			"precipitation",
+			"wind"
+		]
+	},
+	{
+		"code": "camping",
+		"name": "Camping",
+		"icon": "fa-campground",
+		"affects": [
+			"temperature",
+			"precipitation",
+			"wind"
+		]
+	},
+	{
+		"code": "beach",
+		"name": "Beach Activities",
+		"icon": "fa-umbrella-beach",
+		"affects": [
+			"temperature",
+			"wind",
+			"precipitation"
+		]
+	},
+	{
+		"code": "running",
+		"name": "Running",
+		"icon": "fa-person-running",
+		"affects": [
+			"temperature",
+			"precipitation",
+			"visibility"
+		]
+	},
+	{
+		"code": "fishing",
+		"name": "Fishing",
+		"icon": "fa-fish",
+		"affects": [
+			"wind",
+			"precipitation",
+			"temperature"
+		]
+	},
+	{
+		"code": "gardening",
+		"name": "Gardening",
+		"icon": "fa-seedling",
+		"affects": [
+			"temperature",
+			"precipitation",
+			"wind"
+		]
+	},
+	{
+		"code": "sports",
+		"name": "Outdoor Sports",
+		"icon": "fa-futbol",
+		"affects": [
+			"wind",
+			"precipitation",
+			"temperature",
+			"visibility"
+		]
+	},
+	{
+		"code": "picnic",
+		"name": "Picnicking",
+		"icon": "fa-utensils",
+		"affects": [
+			"precipitation",
+			"wind",
+			"temperature"
+		]
+	},
+	{
+		"code": "climbing",
+		"name": "Rock Climbing",
+		"icon": "fa-mountain",
+		"affects": [
+			"wind",
+			"precipitation",
+			"temperature",
+			"visibility"
+		]
+	},
+	{
+		"code": "kayaking",
+		"name": "Water Sports",
+		"icon": "fa-water",
+		"affects": [
+			"wind",
+			"precipitation",
+			"temperature"
+		]
+	}
+]
